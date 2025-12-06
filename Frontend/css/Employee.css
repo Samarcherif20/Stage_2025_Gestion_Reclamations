@@ -1,0 +1,555 @@
+/*---Employee---*/
+:root {
+    --primary-color: #2a3739;
+    --secondary-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --accent-green: #2e71af;
+    --form-green: #a9dfa1; /* Form background color */
+    --light-gray: #ddd;
+    --light-green: #e0f7dc;
+    --soft-coral: #c7c966;
+    --dark-coral: #e9df57;
+    --soft-red: rgb(161, 12, 69);
+    --search-icon-color: #8a0d4f;
+    --background-color: #dbf1d7;
+    --dark-gr: rgb(18, 58, 18); /* Removed unused color */
+    --dark-green: rgb(26, 122, 26); /* Added for better clarity on dark green usage */
+}
+
+/* Global reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Title styling */
+h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-style: normal;
+    text-shadow: 2px 2px 3px #34474b;
+    color:#35702c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px;
+}
+
+/* Body styling */
+.body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar styling */
+.sidebar .logo {
+    width: 200px;
+    height: 190px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--secondary-color);
+    padding: 0px;
+}
+
+.sidebar .logo img {
+    position: absolute;
+    top: 85px;  /* Adjust this value to position the image vertically */
+    left: 135px; /* Adjust this value to position the image horizontally */
+    transform: translate(-50%, -50%); /* Centers the image */
+    width: 600px;  /* You can set specific width and height here if needed */
+    height: 580px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.sidebar {
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.6s ease;
+    font-weight: bold;
+    gap: 13px;
+    background-color: var(--secondary-color);
+}
+
+.sidebar:hover {
+    width: 270px;
+}
+
+.sidebar a {
+    padding: 17px 20px;
+    text-decoration: none;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--light-gray);
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+    height: 23px;
+    margin-left: 43px;
+
+}
+
+.sidebar a i {
+    font-size: 18px;
+    margin-right: 10px;
+    height: 23px;
+}
+
+.sidebar a.active i {
+    color: var(--primary-color);
+}
+
+.sidebar a:hover i {
+    color: var(--secondary-color);
+}
+
+.sidebar a:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: scale(1.05);
+    border-radius: 35px;
+    border: 1px solid var(--light-gray);
+    height: 23px;
+}
+
+.sidebar a.active {
+    background-color: var(--form-green);
+    font-weight: bolder;
+    border-radius: 35px;
+    height: 23px;
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background-color: var(--light-green);
+    border-radius: 15px;
+    height: 850px;
+    width: 350px;
+    margin: 35px;
+    padding: 0;
+}
+
+
+.text-center {
+    color: var(--dark-green);
+    margin-top:-26px;
+}
+
+
+.card {
+    background-color: var(--light-green);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border:0.5px solid var(--light-green)
+}
+
+
+/* Table styling */
+td {
+    word-wrap: break-word;
+    max-width: 200px;
+    height: 20px;
+}
+
+th, td {
+    white-space: normal;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Button styling */
+.btn {
+    margin-right: 3px;
+}
+
+.btn-dark {
+    background-color:#222829;
+    border-color: #222829;
+    width: 250px;
+}
+
+.btn-dark:hover, .btn-dark:active {
+    background-color: #353535;
+    border-color: #353535;
+}
+
+.btn-warning {
+    background-color: var(--soft-coral);
+    border-color: var(--soft-coral);
+    color: var(--secondary-color);
+    width: 50px;
+}
+
+.btn-warning:hover, .btn-warning:active {
+    background-color: var(--dark-coral);
+    border-color: var(--dark-coral);
+    color: var(--secondary-color);
+}
+
+.btn-danger {
+    background-color: var(--soft-red);
+    border-color: var(--soft-red);
+    width: 50px;
+}
+
+.btn-danger:hover, .btn-danger:active {
+    background-color: var(--soft-red);
+    border-color: var(--soft-red);
+}
+
+.description-container {
+    max-height: 1.1em; /* Ensure it's enough for a single line */
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    font-size: 1em; /* Ensure text fits within constraints */
+    line-height: 1.1em; /* Adjust line height for better control */
+    
+}
+  
+/* Search input */
+.search-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+    background-color: var(--light-green);
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 13px;
+    color: var(--dark-green);
+}
+
+.search-input {
+    padding-left: 45px;
+    width: 100%;
+    border-radius: 8px;
+    background-color: var(--light-green);
+    
+}
+
+.search-input.active {
+    background-color: var(--light-green);
+}
+
+/* Filter container */
+.filter-container {
+    width: 220px;
+    float: left;
+    margin-right: 20px;
+    background-color: #d5f1d0;
+        border: 1px solidrgb(1, 20, 5); /* Green border color */
+
+}
+
+/* Checkbox styling */
+.form-check-input:checked {
+    background-color: var(--dark-green) !important;
+    border-color: var(--dark-green) !important;
+    
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.5);
+}
+
+/* Button hover effect */
+.btn-dark:hover, .btn-warning:hover, .btn-danger:hover {
+    filter: brightness(70%);
+}
+
+.read-more {
+    display: none; /* Hide by default, only show when needed */
+    color: rgba(95, 94, 94, 0.5);
+    cursor: pointer;
+    margin-top: 5px;
+    margin-left: 10px; /* Adjust margin for better alignment */
+}
+
+.profile-container {
+    width: 570px;
+    margin: 50px auto;
+    background: #f4f8f5;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    height:750px;
+}
+
+.profile-header {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 10px 10px;
+    height: 170px;
+}
+
+.profile-header .profile-icon {
+    font-size: 80px;
+    margin-bottom: 5px;
+}
+
+.profile-header h1 {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.profile-body {
+    padding: 30px;
+    background: #f4f8f5;
+}
+
+.profile-body .form-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control[readonly] {
+    background-color: #ffffff;
+    border: 1px solid #d0e5d3;
+    border-radius: 8px;
+}
+
+.password-section {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.btn-update {
+    background: linear-gradient(45deg, rgb(163, 233, 169), rgb(125, 168, 214));
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-update:hover {
+    background: linear-gradient(45deg, rgb(125, 168, 214), rgb(163, 233, 169));
+}
+
+.profile-footer {
+    background: #f4f8f5;
+    padding: 15px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+}
+
+.password-toggle {
+    position: relative;
+}
+
+.password-toggle i {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.password-toggle i:hover {
+    color: rgb(245, 40, 40);
+}
+
+.form-label i {
+    font-size: 20px;
+    color: rgb(135, 114, 150);
+    margin-right: 8px;
+}
+/* Disable the whole row when the status is 'Annulée' */
+.disabled-row {
+    background-color:rgb(243, 243, 243); /* Light gray background for the disabled row */
+    pointer-events: none; /* Prevent interaction with the row */
+    opacity: 0.6; /* Optional: make the row appear faded */
+}
+
+.disabled-row td {
+    cursor: not-allowed; /* Change cursor to indicate the row is disabled */
+}
+
+/* Total Icon */
+.total-icon {
+    position: absolute;
+    top: 65px;
+    right: 70px;
+    background-color: #353535;
+    color: var(--light-green);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Reclamation Count */
+.total-icon .reclamation-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff4e4e;
+    color: white;
+    font-size: 0.7rem;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+/* Tooltip on Hover */
+.total-icon .reclamation-count::after {
+    content: attr(comment);
+    position: absolute;
+    bottom: 100%;
+    margin-left: 25px;
+    transform: translateX(-30%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 5px;
+    border-radius: 5px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.total-icon .reclamation-count:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Button */
+#chatBtn {
+    position: fixed;
+    bottom: 60px;
+    left: 45px;
+    background:var(--primary-color);
+    color: var(--light-green);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+#chatBtn i {
+    font-size: 18px;
+}
+
+/* Chat Box */
+.chat-container {
+    display: none;
+    position: fixed;
+    bottom: 100px;
+    left: 80px;
+    width: 250px;
+    height: 210px;
+    background: rgb(255, 255, 255);
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Chat Header */
+#chatHeader {
+    background:var(--light-green);
+    color:black;
+    font-weight: bold;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 10px ;
+}
+
+#closeChat {
+    color: red;
+    border: none;
+    cursor:grab;
+    font-size: 16px;
+}
+
+/* Messages */
+#chatMessages {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    border-radius: 55px;
+}
+#chatMessages div {
+    background: #f1f1f1;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 15px 15px 0 15px;
+}
+
+/* Input */
+#chatInput {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 13px;
+    border: 1px solid #ccc;
+}
+#sendChat{
+    width: 100%;
+    padding: 3px;
+    margin-top: 8px;
+    border-radius: 13px;
+    border: 1px solid #141414;
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -35px; /* Adjust this value to move closer to the top */
+    
+}
+.page-link{
+    background-color:var(--primary-color);
+    color: var(--light-green);
+}
+
+.page-item.active .page-link {
+    background-color: #99b993;
+    border-color:#99b993;
+}
+
+
+
+.page-link:hover {
+    color:var(--primary-color);
+    background-color:var(--light-green);
+    border-color: var(--light-green);
+
+}

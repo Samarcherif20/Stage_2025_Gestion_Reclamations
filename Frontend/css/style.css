@@ -1,0 +1,288 @@
+/*---connexion---*/
+/* General resets */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Define primary and secondary colors */
+:root {
+    --primary-color: #2a3739;
+    --secondary-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --accent-green: #4caf50;
+    --form-green: #a9dfa1; /* Form background color */
+   
+}
+
+/* Background container */
+.animated-background {
+    background: url('../images/background.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start; /* Push form slightly left */
+    align-items: center;
+    position: relative;
+
+}
+
+/* Center wrapper for login */
+.wrapper {
+    display: flex;
+    justify-content: flex-end; /* Move content to the right */
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 120px;
+    z-index: 2;
+    animation: fadeIn 0.5s ease-in-out; /* Smooth fade-in effect */
+}
+
+/* Glassmorphism effect for login container */
+.login-wrapper {
+    position: relative;
+    margin-right: 5%; /* Add space from the edge */
+    width: 450px;
+    height: 600px;
+    padding: 60px 40px;
+    border-radius: 20px;
+    background:var(--form-green);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    color: var(--primary-color);
+}
+
+/* Styling for the login header */
+.login-header {
+    font-size: 48px;
+    font-weight: bolder;
+    color: var(--primary-color);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-shadow: 0 7px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Login form layout */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%; /* Ensure form takes up full height */
+    justify-content: flex-start;
+}
+
+/* Input wrapper for alignment */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Input field styling */
+.input-field {
+    width: 100%;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 30px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight:normal;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder styling */
+.input-field::placeholder {
+    color: rgba(0, 0, 0, 0.5);
+    font-weight: normal;
+}
+
+/* Label animation */
+.label {
+    position: absolute;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #2a3739;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* Animate label on focus or valid input */
+.input-field:focus ~ .label,
+.input-field:not(:placeholder-shown) ~ .label {
+    top: -10px;
+    left: 20px;
+    background: var(--accent-green);
+    color: var(--secondary-color);
+    padding: 0 5px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.input-wrapper {
+    position: relative;
+    margin-bottom: 20px; /* Ensure enough space for error messages */
+   
+}
+
+.error-message {
+    color: red;
+    font-size: 14px;
+    margin-top: 7px;
+    position: absolute;
+    left: 0;
+    bottom: -20px; /* Adjusts the position below the input field */
+    margin-left: 20px
+}
+
+/* Input icon styling */
+.icon {
+    position: absolute;
+    left: 10px;
+    font-size: 24px;
+    color: var(--primary-color);
+    pointer-events: none;
+}
+
+/* Submit button styling */
+.input-login {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 30px;
+    background: whitesmoke;
+    color:var(--primary-color);
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.5s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Added shadow */
+    margin-top: 45px; /* Push the button to the bottom of the form */
+}
+
+.input-login:hover {
+    background:var(--primary-color);
+    color: whitesmoke;
+    transform: translateY(-2px);
+}
+
+.input-login:active {
+    transform: translateY(0);
+}
+
+.input-login:focus {
+    outline: 2px solid var(--accent-green);
+}
+
+/* Loader animation */
+.loader {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    margin: auto;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* "Remember me" and "Forgot Password?" layout */
+.remember-me {
+    display: block;
+    text-align: right;
+    padding: 10px;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.forgot-password {
+    display: block;
+    text-align: center;
+    font-size: 18px;
+    color: #263dc5;
+    text-decoration: underline;
+    transition: color 0.3s ease;
+    position: relative;
+    margin-top: 20px;
+
+}
+
+.forgot-password:hover {
+    color: var(--accent-green);
+}
+
+.forgot-password::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--accent-green);
+    left: 0;
+    bottom: -3px;
+    transition: width 0.3s ease;
+}
+
+.forgot-password:hover::after {
+    width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 400px) {
+    .login-wrapper {
+        width: 90%;
+        padding: 32px;
+    }
+
+    .login-header {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 320px) {
+    .login-header {
+        font-size: 24px;
+    }
+
+    .input-field {
+        padding: 12px;
+    }
+
+    .input-login {
+        font-size: 16px;
+    }
+
+    .wrapper {
+        padding: 16px;
+    }
+}
+
+/* Initial state for the animation */
+.appear-from-right {
+    opacity: 0;
+    transform: translateX(100%); /* Start from the right */
+    animation: slideFromRight 2s ease-out forwards; /* Animation on load */
+}
+
+/* Keyframes for sliding the form from the right */
+@keyframes slideFromRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100%); /* Off the screen to the right */
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0); /* Final position, visible */
+    }
+}
