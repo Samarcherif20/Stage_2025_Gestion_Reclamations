@@ -49,6 +49,7 @@ class EmployeController extends Connexion {
             return "Error: " . $e->getMessage(); 
         }
     }
+<<<<<<< HEAD
      // supprimer un  employé (gardant les traces)
     public function delete($idE, $deletedBy) {
         try {
@@ -87,6 +88,23 @@ class EmployeController extends Connexion {
             $this->pdo->rollBack();
             error_log("Soft delete error: " . $e->getMessage());
             return false;
+=======
+    
+    // Supprimer un employé par ID
+    public function delete($idE) {
+        try {
+            $query = "DELETE FROM employés WHERE idE = ?";
+            $res = $this->pdo->prepare($query);
+    
+            $this->pdo->beginTransaction();
+            $result = $res->execute(array((int)$idE));
+            $this->pdo->commit();
+
+            return $result;
+        } catch (Exception $e) {
+            $this->pdo->rollBack();
+            return "Error: " . $e->getMessage(); 
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
         }
     }
 
@@ -117,6 +135,7 @@ class EmployeController extends Connexion {
 
         } catch (Exception $e) {
             $this->pdo->rollBack();
+<<<<<<< HEAD
             return "Erreur: " . $e->getMessage(); 
         }
     }
@@ -161,6 +180,26 @@ class EmployeController extends Connexion {
         } catch (PDOException $e) {
             error_log("erreur: " . $e->getMessage());
             return [];
+=======
+            return "Error: " . $e->getMessage(); 
+        }
+    }
+
+    // Lister tous les employés
+    public function listEmployees($offset, $limit) {
+        try {
+            $query = "
+                SELECT *
+                FROM employés
+                ORDER BY idE ASC
+                LIMIT $limit OFFSET $offset
+            ";
+            $stmt = $this->pdo->prepare($query);
+            $stmt->execute();
+            return $stmt->fetchAll();
+        } catch (PDOException $e) {
+            return "Erreur : " . $e->getMessage();
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
         }
     }
     
@@ -170,6 +209,7 @@ class EmployeController extends Connexion {
         try {
             $query = "SELECT * FROM employés WHERE idE = ?";
             $res = $this->pdo->prepare($query);
+<<<<<<< HEAD
             $res->execute([$idE]);
     
             $result = $res->fetch(PDO::FETCH_ASSOC);
@@ -189,16 +229,46 @@ class EmployeController extends Connexion {
             $stmt->execute([$userId]);
 
             return $stmt->fetch();
+=======
+            $res->execute(array($idE));
+
+            $result = $res->fetch(PDO::FETCH_ASSOC);
+            if ($result) {
+                return $result;
+            } else {
+                return "Aucun employé trouvé.";
+            }
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
         } catch (Exception $e) {
             return "Erreur : " . $e->getMessage();
         }
     }
 
+<<<<<<< HEAD
+=======
+   // Obtenir les détails d'un employé par son ID utilisateur
+public function getEmployeeDetails($userId) {
+    try {
+        $sql = "SELECT idE, nom, prenom, email, telephone, fonction, date_affectation, login_count FROM employés WHERE idE = ?";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$userId]);
+
+        return $stmt->fetch();
+    } catch (Exception $e) {
+        return "Erreur : " . $e->getMessage();
+    }
+}
+
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
     // Obtenir le nombre total d'employés
     public function getTotalEmployees() {
         try {
+<<<<<<< HEAD
             $query = "SELECT COUNT(*) as total FROM employés WHERE is_deleted = 0";
+=======
+            $query = "SELECT COUNT(*) as total FROM employés";
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
             $stmt = $this->pdo->prepare($query);
             $stmt->execute();
             $result = $stmt->fetch();
@@ -210,6 +280,7 @@ class EmployeController extends Connexion {
     
 
     // Obtenir les employés avec le plus de réclamations
+<<<<<<< HEAD
     public function getTopEmployeesWithReclamations() {
         try {
             $sql = "SELECT e.idE, e.nom, e.prenom, COUNT(r.idR) AS reclamation_count
@@ -224,6 +295,22 @@ class EmployeController extends Connexion {
         } catch (Exception $e) {
             return "Erreur : " . $e->getMessage();
         }
+=======
+public function getTopEmployeesWithReclamations() {
+    try {
+        $sql = "SELECT e.idE, e.nom, e.prenom, COUNT(r.idR) AS reclamation_count
+                FROM employés e
+                JOIN réclamations r ON e.idE = r.auteur
+                GROUP BY e.idE
+                ORDER BY reclamation_count DESC
+                LIMIT 3";
+        
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll(); 
+    } catch (Exception $e) {
+        return "Erreur : " . $e->getMessage();
+    }
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 }
 }
 ?>

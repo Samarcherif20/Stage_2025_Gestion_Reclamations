@@ -3,20 +3,33 @@ session_start();
 include_once('../../Backend/database/config.php');
 include_once('../../Backend/controllers/EmployeController.php');
 
+<<<<<<< HEAD
 if (!isset($_SESSION['adminId'])) {
     header("Location: loginAdmin.php");
+=======
+if (!isset($_SESSION['userId'])) {
+    header("Location: ../../index.php");
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     exit();
 }
 
 
 $controller = new EmployeController();
+<<<<<<< HEAD
 $userId = $_SESSION['adminId'];
+=======
+$userId = $_SESSION['userId'];
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
 
 $employee = $controller->getEmployeeDetails($userId);
 
 if (!$employee) {
+<<<<<<< HEAD
     echo "<script>alert('Détailles de l'employé non trouvé !');</script>";
+=======
+    echo "<script>alert('Employee details not found!');</script>";
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     exit();
 }
 
@@ -59,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['new_password'])) {
 </head>
 <body class="body">
 
+<<<<<<< HEAD
  <!-- Sidebar -->
  <div class="sidebar">
         <div class="logo">
@@ -98,6 +112,48 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['new_password'])) {
             <i class="fas fa-sign-out-alt"></i> Déconnexion
         </a>
     </div>
+=======
+<div class="sidebar">
+    <div class="logo">
+        <img src="../images/LOGO.png" alt="Logo">
+    </div> 
+    
+    <!--Tableau de bord -->
+    <a href="acceuilAdmin.php" id="dashboardLink">
+        <i class="fas fa-chart-line"></i> Tableau de bord
+    </a>
+
+    <!--Tables -->
+    <a href="javascript:void(0);" id="tablesLink" onclick="toggleTablesMenu()" style="display: flex; align-items: center; padding-left: 19px;">
+        <i class="fas fa-table"></i> Tables <i class="fas fa-chevron-down" style="margin-left: auto;"></i>
+    </a>
+
+    <div class="sub-menu-box" id="tablesMenu">
+        <a href="listEmployee.php" id="employeesLink" style="display: flex; align-items: center;">
+            <i class="fas fa-users"></i> Table des employés
+        </a>
+        <a href="listReclamation.php" id="reclamationLink" style="display: flex; align-items: center;">
+            <i class="fas fa-exclamation-circle"></i> Table des réclamations
+        </a>
+    </div>
+
+    <!--Gérer les employés -->
+    <a href="manageEmployee.php" id="manageEmployeeLink">
+        <i class="fas fa-users-cog"></i> Gérer les employés
+    </a>
+    
+    <!-- Profil -->
+    <a href="adminProfile.php" id="profileLink">
+        <i class="fas fa-user"></i> Profil
+    </a>
+    
+    <!--Déconnexion -->
+    <a href="javascript:void(0);" onclick="confirmLogout()">
+        <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </a>
+</div>
+
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 <div class="main">
      
      <div class="total-icon">
@@ -169,7 +225,61 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['new_password'])) {
     </div>
 
 </div>
+<<<<<<< HEAD
 <script src="../js/script.js"></script>
+=======
+    <!-- Password Visibilitité -->
+    <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordField = document.getElementById('new_password');
+
+    togglePassword.addEventListener('click', function () {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+        this.classList.toggle('bi-eye');
+        this.classList.toggle('bi-eye-slash');
+    });
+</script>
+
+<!-- Sidebar Active Link  -->
+<script>
+   document.addEventListener("DOMContentLoaded", function () {
+    const sidebarLinks = document.querySelectorAll(".sidebar a");
+    const currentUrl = window.location.pathname;
+    
+    // Highlight link based on the current URL
+    sidebarLinks.forEach(link => {
+        if (link.href.includes(currentUrl)) {
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
+    });
+
+    // Set active link from localStorage (if any)
+    const activeLinkId = localStorage.getItem('activeLink');
+    if (activeLinkId) {
+        document.getElementById(activeLinkId).classList.add('active');
+    }
+
+    // Add event listener to save active link in localStorage
+    sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            localStorage.setItem('activeLink', link.id);
+        });
+    });
+});
+
+</script>
+
+<script>
+    function confirmLogout() {
+        if (confirm("Etes-vous sûr de vouloir vous déconnecter ?")) {
+            window.location.href = "../../index.php";
+        }
+    }
+</script>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
 </body>
 </html>

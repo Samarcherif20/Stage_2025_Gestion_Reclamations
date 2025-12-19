@@ -35,7 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $errorMessage = "Tous les champs sont requis .";
     } else {
         $result = $employeCtr->update($employe);
+<<<<<<< HEAD
         if ($result == "Employé modifié avec succès") {
+=======
+        if ($result === "Employé modifié avec succès") {
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
             $successMessage = "Employé modifié avec succès!";
             header('location:../../Frontend/pages/manageEmployee.php');
             exit;
@@ -53,7 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>kiwi Softwares - Modifier un employé</title>
+=======
+    <title>Edit Employee</title>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../Frontend/css/admin.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -109,7 +117,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label for="email" class="form-label">
                 <i class="bi bi-envelope"></i> 
             </label>
+<<<<<<< HEAD
             <input type="email" id="email" name="email" class="form-control" value="<?= $employee['email']; ?>" required pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$" title="S'il vous plait entrez une forme Email valide  gmail.com or yahoo.com.">
+=======
+            <input type="email" id="email" name="email" class="form-control" value="<?= $employee['email']; ?>" required pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$" title="L'email doit être dans le format : exemple@gmail.com ou exemple@yahoo.com">
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
         </div>
 
         <div class="mb-3">

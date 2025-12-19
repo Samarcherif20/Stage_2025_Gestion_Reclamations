@@ -2,11 +2,15 @@
 include_once('../../Backend/controllers/reclamationController.php');
 include_once('../../Backend/database/config.php');
 include_once('../../Backend/controllers/employeController.php');
+<<<<<<< HEAD
 require_once __DIR__.'/../../Backend/controllers/AvisController.php';
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
 $reclamationController = new ReclamationController();
 $employeeController = new EmployeController();
 
+<<<<<<< HEAD
 
 $total = $reclamationController->getTotalReclamations();
 $closed = $reclamationController->getClosedReclamations();
@@ -21,6 +25,17 @@ $itemsPerPage = 1;
 $controller = new AvisController();
 $avisList = $controller->getPaginatedAvis(($currentPage - 1) * $itemsPerPage, $itemsPerPage);
 $totalAvis = $controller->getTotalAvisCount();
+=======
+$startDate = isset($_GET['startDate']) ? $_GET['startDate'] : null;
+$endDate = isset($_GET['endDate']) ? $_GET['endDate'] : null;
+$total = $reclamationController->getTotalReclamations($startDate, $endDate);
+$closed = $reclamationController->getClosedReclamations($startDate, $endDate);
+$ongoing = $reclamationController->getOngoingReclamations($startDate, $endDate);
+$monthlyReclamations = $reclamationController->getMonthlyReclamations(); 
+$priorityReclamations = $reclamationController->getDailyReclamationsByPriority();
+$totalEmployees = $employeeController->getTotalEmployees();
+$topEmployees = $employeeController->getTopEmployeesWithReclamations();
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -37,8 +52,11 @@ $totalAvis = $controller->getTotalAvisCount();
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.9"></script>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.9/dist/l10n/fr.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<<<<<<< HEAD
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-style"></script>
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 </head>
 
 <style>
@@ -81,6 +99,7 @@ $totalAvis = $controller->getTotalAvisCount();
         padding: 10px;
     }
 
+<<<<<<< HEAD
     .page-title-container {
         display: flex;
         justify-content: space-between;
@@ -89,6 +108,8 @@ $totalAvis = $controller->getTotalAvisCount();
         flex-wrap: wrap;
     }
 
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     h2 {
         font-family: Arial, Helvetica, sans-serif;
         font-weight: bold;
@@ -98,6 +119,7 @@ $totalAvis = $controller->getTotalAvisCount();
         letter-spacing: 2px;
         text-transform: uppercase;
         padding: 10px;
+<<<<<<< HEAD
         margin: 0;
     }
 
@@ -108,6 +130,8 @@ $totalAvis = $controller->getTotalAvisCount();
         padding: 8px 15px;
         border-radius: 20px;
         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     }
 
     .list-group-item {
@@ -123,6 +147,7 @@ $totalAvis = $controller->getTotalAvisCount();
     canvas {
         margin-top: 0.5rem;
         border-radius: 8px;
+<<<<<<< HEAD
         max-height: 300px;
         width: 100% !important;
     }
@@ -143,6 +168,8 @@ $totalAvis = $controller->getTotalAvisCount();
         #date-time {
             align-self: flex-end;
         }
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     }
 </style>
 
@@ -190,10 +217,28 @@ $totalAvis = $controller->getTotalAvisCount();
     <!-- Main Content -->
     <div class="main">
         <div class="container mt-5">
+<<<<<<< HEAD
             <div class="page-title-container">
                 <h2>Tableau de bord</h2>
                 <div id="date-time" class="date acs"></div>
             </div>
+=======
+        <h2>Tableau de bord</h2>
+        <div id="date-time" class="mb-4 date acs"></div>
+
+
+            <!-- Date Filter Section -->
+            <section class="filter-section mb-4">
+                <div class="row">
+                    <div class="col-md-8">
+                        <input type="text" id="date-range" class="form-control filter-input" placeholder="Sélectionnez une période">
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button id="filter-btn" class="btn btn-outline-success">Filtrer</button>
+                    </div>
+                </div>
+            </section>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
             <!-- Stats Cards Section -->
             <div class="row mb-4">
@@ -240,9 +285,13 @@ $totalAvis = $controller->getTotalAvisCount();
                     <div class="card text-center mb-4">
                         <div class="card-body">
                             <h5 class="card-title">Réclamations Mensuelles</h5>
+<<<<<<< HEAD
                             <div class="chart-container">
                                 <canvas id="monthlyReclamationChart"></canvas>
                             </div>
+=======
+                            <canvas id="monthlyReclamationChart"></canvas>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
                         </div>
                     </div>
 
@@ -252,6 +301,10 @@ $totalAvis = $controller->getTotalAvisCount();
                             <ul class="list-group">
                                 <?php foreach ($topEmployees as $index => $employee): ?>
                                     <li class="list-group-item">
+<<<<<<< HEAD
+=======
+                                        <!-- Display stars for ranking -->
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
                                         <?php
                                         if ($index == 0) {
                                             echo '<i class="fas fa-star" style="color: gold;"></i>';
@@ -266,15 +319,20 @@ $totalAvis = $controller->getTotalAvisCount();
                                 <?php endforeach; ?>
                             </ul>
                         </div>
+<<<<<<< HEAD
                         
                     </div>
                     
+=======
+                    </div>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
                 </div>
 
                 <div class="col-md-6">
                     <div class="card text-center">
                         <div class="card-body">
                             <h5 class="card-title">Réclamations par Priorité</h5>
+<<<<<<< HEAD
                             <div class="chart-container">
                                 <canvas id="priorityReclamationChart"></canvas>
                             </div>
@@ -335,10 +393,14 @@ $totalAvis = $controller->getTotalAvisCount();
                                 </div>
                                 <?php endforeach; ?>
                             </div>
+=======
+                            <canvas id="priorityReclamationChart"></canvas>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
                         </div>
                     </div>
                 </div>
             </div>
+<<<<<<< HEAD
         </div>
               
             <footer class="footer mt-auto custom-footer">
@@ -525,3 +587,153 @@ $totalAvis = $controller->getTotalAvisCount();
     </script>
 </body>
 </html>
+=======
+            <footer class="text-center">
+               <p>&copy; 2025 Tableau de bord - Kiwi Software</p>
+            </footer>
+        </div>
+    </div>
+    <script>
+    flatpickr("#date-range", {
+        mode: "range",
+        dateFormat: "Y-m-d",
+        locale: "fr", 
+    });
+
+    document.getElementById('filter-btn').addEventListener('click', function () {
+        const dateRange = document.getElementById('date-range').value;
+        if (dateRange) {
+            const dates = dateRange.split(' au ');
+            const startDate = dates[0];
+            const endDate = dates[1];
+            window.location.href = `?startDate=${startDate}&endDate=${endDate}`;
+        } else {
+            alert("Veuillez sélectionner une période avant de filtrer.");
+        }
+    });
+
+    
+
+    const priorityData = <?php echo json_encode($priorityReclamations); ?>;
+    const priorityLabels = Object.keys(priorityData);
+    const priorityCounts = Object.values(priorityData);
+
+    const ctxPriority = document.getElementById('priorityReclamationChart').getContext('2d');
+    new Chart(ctxPriority, {
+        type: 'pie', 
+        data: {
+            labels: priorityLabels,
+            datasets: [{
+                label: 'Réclamations par Priorité',
+                data: priorityCounts,
+                backgroundColor: ['#a52a2a', '#f39c47', '#3498db'],
+                borderColor: ['#a52a2a', '#f39c47', '#2980b9'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top'
+                },
+                tooltip: { enabled: true },
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    const monthlyData = <?php echo json_encode($monthlyReclamations); ?>;
+    const months = monthlyData.map(item => item.month);
+    const values = monthlyData.map(item => item.total);
+
+    const ctxMonthly = document.getElementById('monthlyReclamationChart').getContext('2d');
+    new Chart(ctxMonthly, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Réclamations Mensuelles',
+                data: values,
+                borderColor: '#4caf50',
+                backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>
+
+<script>
+    function confirmLogout() {
+        if (confirm("Are you sure you want to log out?")) {
+            window.location.href = "../../index.php";
+        }
+    }
+
+    function toggleTablesMenu() {
+        document.getElementById('tablesMenu').classList.toggle('visible');
+    }
+
+    function setActiveLink() {
+        const activeLink = localStorage.getItem('activeLink') || 'dashboardLink';
+        document.getElementById(activeLink).classList.add('active');
+    }
+
+    function setLinkActive(linkId) {
+        localStorage.setItem('activeLink', linkId);
+        document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
+        document.getElementById(linkId).classList.add('active');
+    }
+
+    document.querySelectorAll('.sidebar a').forEach(link => {
+        link.addEventListener('click', function() {
+            setLinkActive(link.id);
+        });
+    });
+
+    window.onload = setActiveLink;
+</script>
+<script>
+       // Function to format date and time
+function formatDateTime() {
+    const now = new Date();
+    const options = {
+        weekday: 'long', // e.g., "Monday"
+        year: 'numeric',
+        month: 'long',  // e.g., "February"
+        day: 'numeric', // e.g., "3"
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true // 12-hour clock
+    };
+    return now.toLocaleString('fr-FR', options);
+}
+
+// Update the date and time in the element
+document.getElementById('date-time').innerHTML = formatDateTime();
+
+// Optionally, update every second (if you want real-time updates)
+setInterval(function() {
+    document.getElementById('date-time').innerHTML = formatDateTime();
+}, 1000);
+
+    </script>
+</body>
+</html>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014

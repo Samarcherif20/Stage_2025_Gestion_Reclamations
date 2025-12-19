@@ -1,4 +1,8 @@
 <?php
+<<<<<<< HEAD
+=======
+session_start();
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 include_once(__DIR__ . '/../models/avis.php');
 include_once(__DIR__ . '/../database/config.php');
 
@@ -7,6 +11,7 @@ class AvisController extends Connexion {
     function __construct() {
         parent::__construct();
     }
+<<<<<<< HEAD
     
     public function getPaginatedAvis($offset, $limit) {
         $sql = "SELECT avis.idA, avis.idE, avis.avis AS contenu, avis.date_avis, 
@@ -31,6 +36,10 @@ class AvisController extends Connexion {
         return $result['total'];
     }
 
+=======
+
+    // ✅ Get all feedback
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
     public function getAvis() {
         $sql = "SELECT avis.avis, avis.date_avis, employés.nom, employés.prenom 
                 FROM avis 
@@ -47,9 +56,15 @@ class AvisController extends Connexion {
         echo json_encode($feedbacks);
     }
 
+<<<<<<< HEAD
     public function submitAvis() {
         session_start();
         if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["avis"])) {
+=======
+    // ✅ Submit feedback
+    public function submitAvis() {
+        if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["avis"])) {
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
             if (!isset($_SESSION["userId"])) {
                 echo json_encode(["status" => "error", "message" => "Utilisateur non connecté."]);
                 exit;
@@ -79,6 +94,10 @@ class AvisController extends Connexion {
 }
 
 $avisController = new AvisController();
+<<<<<<< HEAD
+=======
+
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 if (isset($_GET["action"])) {
     if ($_GET["action"] == "getAvis") {
         $avisController->getAvis();
@@ -86,4 +105,8 @@ if (isset($_GET["action"])) {
         $avisController->submitAvis();
     }
 }
+<<<<<<< HEAD
 ?>
+=======
+?>
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014

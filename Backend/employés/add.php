@@ -32,7 +32,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $message = $controller->insert($employe);
 
         // Afficher le message (succès ou erreur)
+<<<<<<< HEAD
         if ($message ==  "Employé ajouté avec succés") {
+=======
+        if ($message ===  "Employé ajouté avec succés") {
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
             $successMessage = $message;
             $_POST = array();  //  effacer les champs de la  formulaire après succès
             header('location:../../Frontend/pages/manageEmployee.php');
@@ -56,7 +60,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <body>
     <div class="container my-5">
         <h2>Ajouter un employé</h2>
+<<<<<<< HEAD
         <!--  message erreur  -->
+=======
+        <!-- Display error message if fields are missing -->
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
         <?php 
         if (!empty($errorMessage)) { 
             echo " 
@@ -102,7 +110,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <label for="email" class="form-label">
                     <i class="bi bi-envelope"></i>
                 </label>
+<<<<<<< HEAD
                 <input type="email" id="email" name="email" class="form-control" placeholder="Email" value="<?= isset($_POST['email']) ? $_POST['email'] : ''; ?>" required pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$" title="S'il vous plait entrez une forme Email valide  gmail.com or yahoo.com.">
+=======
+                <input type="email" id="email" name="email" class="form-control" placeholder="Email" value="<?= isset($_POST['email']) ? $_POST['email'] : ''; ?>" required pattern="^[a-zA-Z0-9._%+-]+@(gmail\.com|yahoo\.com)$" title="Please enter a valid email address from gmail.com or yahoo.com.">
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
                 </div>
 
             <div class="mb-3">

@@ -9,7 +9,10 @@ class Reclamation {
     private $date_modification;
     private $auteur;
     private $etat;
+<<<<<<< HEAD
     private $num_suivi;
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 
     public function __construct($objet = "", $description = "", $priorite = "", $date = null, $date_modification = null, $auteur = null, $etat = "") {
         $this->objet = $objet;
@@ -76,11 +79,14 @@ class Reclamation {
     public function setEtat(string $etat): void { 
         $this->etat = $etat; 
     }
+<<<<<<< HEAD
     public function getNumSuivi() {
          return $this->num_suivi; 
         }
     public function setNumSuivi($num_suivi) {
         $this->num_suivi = $num_suivi; 
     }
+=======
+>>>>>>> db9ce2f0306f5c303fe2782539890b20c5f10014
 }
 ?>
