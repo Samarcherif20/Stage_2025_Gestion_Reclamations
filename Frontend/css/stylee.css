@@ -1,0 +1,247 @@
+
+* {
+margin: 0px;
+padding: 0px;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --form-green: #a9dfa1;
+    --primary-green:#ccecc6;
+    --accent-green:rgb(56, 153, 98);
+    --icon-gray: #5f6368;
+    --error-red: #d32f2f;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:rgb(252, 252, 252);
+}
+
+.login-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    overflow: hidden;
+    max-width: 1100px;
+    width: 90%;
+}
+
+.image-side {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color:white
+}
+
+.image-side img {
+    max-width: 400px;
+    height: 400px;
+    border-radius: 8px;
+}
+
+.form-side {
+    flex: 1;
+    padding: 50px;
+    background-color: white;
+}
+
+.login-container {
+    width: 100%;
+}
+
+h1 {
+    text-align:center;
+    margin-bottom: 35px;
+    color:#2a3739;
+    font-size: 35px;
+font-weight: 800;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+letter-spacing: 0.5px;
+
+white-space: nowrap;
+
+}
+
+.input-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 48px;
+    color: var(--icon-gray);
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 14px 14px 14px 45px;
+    border: 1px solid #ddd;
+    border-radius: 23px;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color: var(--primary-green);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+/* Targeting the div with class 'remember-me' */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    margin: -8px 0px 18px 10px;
+    justify-content: flex-start;
+}
+
+/* If you want to style the checkbox input */
+#rememberMe {
+    margin-right: 5px; /* optional: spacing between checkbox and label text */
+}
+
+
+
+button {
+    background: linear-gradient(135deg, var(--primary-green), var(--accent-green));
+    color: #2a3739;
+    border: none;
+    padding: 16px;
+    width: 100%;
+    border-radius: 23px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom:15px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(76, 175, 80, 0.6);
+}
+
+.forgot-password {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.forgot-password a {
+    color:blue;
+    text-decoration:underline;
+    transition: color 0.3s;
+    font-size: 15px;
+    font-weight: bold;
+    
+    
+    
+}
+
+.forgot-password a:hover {
+    color:rgb(161, 12, 69); ;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.security-alert {
+    background: #fff8e1;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 0 0 25px 0;
+    font-size: 14px;
+    border-left: 4px solid #ffc107;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.employee-redirect {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.employee-redirect a {
+    color: rgb(161, 12, 69);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.employee-redirect a:hover {
+    color: #bd524f;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.error-message {
+    color: var(--error-red);
+    font-size: 14px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+}
+
+.activity-notice {
+    font-size: 13px;
+    color: #7f8c8d;
+    text-align: center;
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+@media (max-width: 768px) {
+    .login-wrapper {
+        flex-direction: column;
+        width: 95%;
+    }
+    
+    .image-side {
+        padding: 20px;
+        display: none;
+    }
+    
+    .form-side {
+        padding: 30px;
+        width: 100%;
+    }
+}

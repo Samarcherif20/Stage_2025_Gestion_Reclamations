@@ -1,0 +1,858 @@
+/*---Admin---*/
+:root {
+    --primary-color: #2a3739;
+    --secondary-color: #ffffff;
+    --input-bg: rgba(255, 255, 255, 0.1);
+    --accent-green: #2e71af;
+    --form-green: #a9dfa1;
+    --light-gray: #ddd;
+    --light-green: #e0f7dc;
+    --soft-coral: #c7c966;
+    --dark-coral: #e9df57;
+    --soft-red: rgb(161, 12, 69);
+    --search-icon-color: #8a0d4f;
+    --background-color: #dbf1d7;
+    --dark-green: rgb(26, 122, 26);
+}
+/* Remove these custom styles */
+/* Add these styles to your admin.css */
+.history-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 330px;
+    height: 100%;
+    background-color: #f8f9fa;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 1050;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.history-sidebar.open {
+    right: 0;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    color: #35702c;
+}
+
+.close-history {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.history-item small {
+    display: block;
+}
+
+.history-item .text-muted {
+    font-size: 0.8em;
+}
+
+/* Dark overlay when sidebar is open */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1040;
+    display: none;
+}
+
+.table-secondary {
+    background-color: #eef0f1 !important;
+    color: #6c757d;
+}
+.custom-footer {
+    background-color:var(--light-green); /* Change this to your desired color */
+font-size: 14px;
+border-top: 1px ;
+margin-top: auto; /* This pushes the footer to the bottom */
+}
+#paginationContainer{
+ position: absolute;
+bottom: 60px; /* Height of footer */
+
+margin: 0 !important;
+padding: 30px 0; /* Vertical padding */
+}
+
+/* Global reset with smooth transitions */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Title styling with animation */
+h2 {
+    font-weight: bold;
+    text-shadow: 2px 1px 3px #34474b;
+    color: #35702c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px;
+    position: relative;
+    display: inline-block;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif'
+
+}
+.container.my-5 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #35702c, transparent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s ease;
+}
+
+h2:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Body styling with subtle pattern */
+.body {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar styling with enhanced animation */
+.sidebar {
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-weight: bold;
+    gap: 13px;
+    background-color: var(--secondary-color);
+    z-index: 10;
+}
+
+.sidebar:hover {
+    width: 270px;
+}
+
+.sidebar .logo {
+    width: 250px;
+    height: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--secondary-color);
+    padding: 0px;
+    overflow: hidden;
+}
+
+.sidebar .logo img {
+    position: absolute;
+    top: 83px;
+    left: 127px;
+    transform: translate(-50%, -50%);
+    width: 320px;
+    height: 420px;
+    object-fit: contain;
+    pointer-events: none;
+    transition: all 0.5s ease;
+}
+
+.sidebar:hover .logo img {
+    transform: translate(-50%, -50%) scale(0.9);
+}
+
+.sidebar a {
+    padding: 17px 20px;
+    text-decoration: none;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--light-gray);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    height: 23px;
+    margin-left: 43px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(42, 55, 57, 0.1), transparent);
+    transition: all 0.5s ease;
+}
+
+.sidebar a:hover::before {
+    left: 100%;
+}
+
+.sidebar a i {
+    font-size: 18px;
+    margin-right: 10px;
+    height: 23px;
+    transition: transform 0.5s ease;
+}
+
+.sidebar a:hover i {
+    color: var(--secondary-color);
+    transform: scale(1.2);
+}
+
+.sidebar a:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    transform: translateX(5px);
+    border-radius: 35px;
+    border: 1px solid var(--light-gray);
+    height: 23px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar a.active {
+    background-color: var(--form-green);
+    font-weight: bolder;
+    border-radius: 35px;
+    height: 23px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Main content */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+   overflow-y: auto;
+    background-color: var(--light-green);
+    border-radius: 15px;
+    height: 850px;
+    width: 350px;
+    margin: 35px;
+    padding: 0;
+}
+.main:hover {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+
+/* Card styling with depth */
+.card {
+    background-color: var(--light-green);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+.card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Table styling with hover effects */
+td {
+    word-wrap: break-word;
+    max-width: 200px;
+    height: 20px;
+    transition: background-color 0.2s ease;
+}
+
+th, td {
+    white-space: normal;
+    text-align: center;
+    vertical-align: middle;
+    position: relative;
+}
+
+th::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+}
+
+tr:hover td {
+    background-color: rgba(169, 223, 161, 0.3);
+}
+
+/* Button styling with depth */
+.btn {
+    margin-right: 3px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+.btn:focus:not(:active)::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+
+.btn-primary {
+    background-color: #144088;
+    width: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover, .btn-primary:active {
+    background-color: #123d60;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.btn-warning {
+    background-color: var(--soft-coral);
+    color: var(--secondary-color);
+    width: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-warning:hover, .btn-warning:active {
+    background-color: var(--dark-coral);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.btn-danger {
+    background-color: var(--soft-red);
+    width: 50px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-danger:hover, .btn-danger:active {
+    background-color: var(--soft-red);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(161, 12, 69, 0.3);
+}
+
+.description-container {
+    max-height: 1.1em; /* Ensure it's enough for a single line */
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    font-size: 1em; /* Ensure text fits within constraints */
+    line-height: 1.1em; /* Adjust line height for better control */
+    border:2px solid var(--light-green);
+}
+
+/* Search input */
+.search-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    position: relative;
+    background-color: var(--light-green);
+    border-radius: 10px;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--light-green); 
+
+}
+
+.search-icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 19px;
+    color:var(--dark-green);
+}
+
+.search-input {
+    padding-left: 35px;
+    width: 40px;
+    border-radius: 8px;
+    background-color: var(--light-green);
+    flex: 1;
+    color: var(--light-green);
+    border: 1px solid var(--light-green); 
+
+}
+
+.search-input.active {
+    background-color: var(--light-green);
+}
+
+/* Filter container */
+.filter-container {
+    width: 200px;
+    height:116px;
+    float: left;
+    margin-right: 25px;
+    background-color:#222829;
+    color:var(--light-green);
+    line-height: 0.4; /* Adjust line spacing */
+    
+    
+    
+    
+}
+.form-check-input {
+    vertical-align: top; /* Aligns the radio button closer to the top */
+    margin-top: -5px; /* Fine-tunes the positioning */}
+
+    .search-input:focus {
+        border-color: var(--dark-green);
+        box-shadow: 0 0 0 3px rgba(46, 113, 175, 0.2);
+    }
+    
+    /* Checkbox styling with animation */
+    .form-check-input:checked {
+        background-color: var(--dark-green) !important;
+        border-color: var(--dark-green) !important;
+        animation: pulse 0.5s;
+    }
+    
+    @keyframes pulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(26, 122, 26, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(26, 122, 26, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(26, 122, 26, 0);
+        }
+    }
+    
+    .form-check-input:focus {
+        box-shadow: 0 0 0 0.2rem rgba(76, 175, 80, 0.5);
+    }
+    
+    .read-more {
+        display: none;
+        color: rgba(95, 94, 94, 0.5);
+        cursor: pointer;
+        margin-top: 5px;
+        margin-left: 10px;
+        font-style: italic;
+        transition: color 0.2s ease;
+    }
+    
+    .read-more:hover {
+        color:black;
+        text-decoration: underline;
+    }
+    
+    
+    .profile-container {
+        width: 570px;
+        margin: 50px auto;
+        background: #f4f8f5;
+        border-radius: 35px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        height: auto; /* Changed from fixed 750px */
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .profile-header {
+        background: linear-gradient(135deg, var(--primary-color), #1e2a2c);
+        color: var(--secondary-color);
+        text-align: center;
+        padding: 25px 10px;
+        height: 200px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .profile-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+        animation: rotate 15s linear infinite;
+    }
+    
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .profile-header .profile-icon {
+        font-size: 80px;
+        margin-bottom: 5px;
+    }
+    
+    .profile-header h1 {
+        font-size: 25px;
+        font-weight: bold;
+    }
+    
+    .profile-body {
+        padding: 0 30px 30px 30px;;
+        background: #f4f8f5;
+        flex: 1; /* Takes remaining space */
+        display: flex;
+        flex-direction: column;
+        transition: height 0.3s ease; /* Smooth height changes */
+
+
+    }
+    
+    .profile-body .form-label {
+        font-weight: bold;
+        color: #333;
+    }
+    .alert-container {
+        padding: 15px ; /* Match profile-body padding */
+        background: #f4f8f5;
+        margin-top: -8px
+    }
+   
+    
+    
+    .form-control[readonly] {
+        background-color: #ffffff;
+        border: 1px solid #d0e5d3;
+        border-radius: 8px;
+    }
+    
+    .password-section {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+    }
+    
+    .btn-update {
+        background: linear-gradient(45deg, rgb(163, 233, 169), rgb(125, 168, 214));
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+    
+    .btn-update:hover {
+        background: linear-gradient(45deg, rgb(125, 168, 214), rgb(163, 233, 169));
+    }
+    
+    .profile-footer {
+        background: #f4f8f5;
+        padding: 3px;
+        text-align: center;
+        color: #777;
+        font-size: 14px;
+    }.password-section {
+        margin-top: auto; /* Pushes password section to bottom */
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .password-toggle {
+        position: relative;
+    }
+    
+    .password-toggle i {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+    }
+    
+    .password-toggle i:hover {
+        color: rgb(245, 40, 40);
+    }
+    
+    .form-label i {
+        font-size: 20px;
+        color: rgb(135, 114, 150);
+        margin-right: 8px;
+    }
+
+/* Sub-menu styling */
+.sub-menu-box {
+    display: none;
+    margin-top: 2px;
+    margin-left: 55px;
+    padding:1px;
+    background-color:rgb(229, 229, 243);
+    border-radius: 11px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+    width:200px;
+}
+.sub-menu-box i {
+    margin-left:0px;
+
+}
+
+.sub-menu-box.visible {
+    display: block;
+}
+
+.sub-menu-box a {
+    background-color:rgb(229, 229, 243);;
+    color: var(--dark-gr);
+    display: flex;
+    align-items: left; 
+    margin-left: 2.5px;
+    padding:2px;
+    font-size: 12px;
+    justify-content: flex-start; 
+    border-radius: 11px;
+}
+
+.sub-menu-box a:hover  .sub-menu-box a.active{
+    background-color:transparent;
+    border-radius: 11px;
+}
+.btn.disabled {
+    pointer-events: none; /* Disable clicking */
+    opacity: 0.5; /* Dim the button */
+}
+/* Total Icon with pulse animation */
+.total-icon {
+    position: absolute;
+    top: 75px;
+    right: 70px;
+    background-color:var(--primary-color);
+    color: var(--light-green);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: float 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.total-icon .reclamation-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff4e4e;
+    color: white;
+    font-size: 0.7rem;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+
+
+.text-center {
+    color: var(--dark-green);
+    margin-top:-3px;
+
+}
+/* Modal content styling */
+#modalDescriptionContent {
+    white-space: pre-wrap; /* Ensure text wraps and respects line breaks */
+    word-wrap: break-word; /* Break long words that don’t fit on one line */
+    overflow-wrap: break-word; /* Ensures that very long words are wrapped to next line */
+    max-height: 300px; /* Optional: You can adjust the max-height to your preference */
+    overflow-y: auto; /* Adds vertical scrolling if the content exceeds max-height */
+    padding-bottom: 10px; /* Prevents the text from being too close to the footer */
+}
+
+/* Modal Body - Extra styling to make it look neat */
+.modal-body {
+    padding: 15px; /* Adds padding to the content inside the modal */
+}
+
+/* Modal Footer Styling */
+.modal-footer {
+    border-top: 1px solid #ddd; /* Optional: Adds a border above the footer */
+    padding: 10px;
+}
+/* CSS for animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.acs {
+    animation: fadeIn 1s ease-in-out;
+}
+.date{
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: normal;
+    color:rgb(122, 16, 16);
+    letter-spacing:0.5px;
+    text-transform:lowercase;
+    padding-left: 20px;
+}
+
+/* Pagination with floating effect */
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -35px;
+}
+
+.page-link {
+    background-color: var(--primary-color);
+    color: var(--light-green);
+    border: none;
+    margin: 0 2px;
+    transition: all 0.3s ease;
+}
+
+.page-link:hover {
+    color: var(--primary-color);
+    background-color: var(--light-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page-item.active .page-link {
+    background-color: #99b993;
+    border-color: #99b993;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+.footer {
+    margin-top: auto;
+    padding-top: 10px;   /* Adjust padding if necessary */
+    padding-bottom: 10px; /* Adjust padding if necessary */
+}
+
+/* Ensure text inside the footer is centered */
+.footer .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+/* Deletion History Panel */
+.deletion-history {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100vh;
+    background-color: #f8f9fa;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 1000;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.deletion-history.open {
+    right: 0;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.history-toggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1001;
+    background-color: #343a40;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.history-item {
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}

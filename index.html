@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kiwi Softwares - Portail de Réclamation Interne </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="Frontend/css/index.css">
+
+</head>
+<body>
+    <!-- Header with logo image -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <img src="Frontend/images/LOGO.png" alt="Logo Réclamations" class="logo-img">
+            </a>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link">Accueil</a>
+                <a href="#about" class="nav-link">À propos</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <h1 class="hero-title">Portail de Réclamation Interne</h1>
+            <p class="hero-subtitle">Plateforme sécurisée pour les réclamations des employés</p>
+        </div>
+    </section>
+    
+    <!-- Enhanced Cards Section -->
+    <section class="cards-section">
+        <div class="section-container">
+            <h2 class="section-title">Accéder au portail</h2>
+            <div class="cards-grid">
+                 <!-- Card 1 - Admin -->
+                 <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Espace Administrateur</h3>
+                        <p class="card-text">Accès réservé aux responsables RH et managers pour gérer les réclamations et assurer le suivi des résolutions.</p>
+                        <a href="Frontend/pages/loginAdmin.php" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Connexion
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Card 2 - Client -->
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Espace Employé</h3>
+                        <p class="card-text">Déposez ou suivez vos réclamations avec votre compte employé. Traçabilité et confidentialité garanties.</p>
+                        <a href="Frontend/pages/loginEmploye.php" class="btn btn-secondary">
+                            <i class="fas fa-sign-in-alt"></i> Connexion
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Card 3 - New Complaint (Anonymous) -->
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Réclamation Anonyme</h3>
+                        <p class="card-text">Option réservée aux employés souhaitant préserver leur anonymat. Aucune donnée personnelle n'est enregistrée.</p>
+                       
+                        <a href="Frontend/pages/AnonymeReclamation.php" class="btn btn-tertiary">
+                            <i class="fas fa-arrow-right"></i> Soumettre anonymement
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="section-container">
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="À propos de notre portail">
+                </div>
+                <div class="about-text">
+                    <h2 class="about-title">Notre engagement</h2>
+                    <p class="about-description">
+                        Ce portail interne a été conçu pour offrir à tous les employés un canal sécurisé de communication, 
+                        que ce soit pour des réclamations formelles ou des signalements anonymes. Notre priorité est de 
+                        maintenir un environnement de travail sain et respectueux pour tous.
+                    </p>
+                    <ul class="about-features">
+                        <li class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Processus sécurisé et confidentiel</span>
+                        </li>
+                        <li class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Option anonyme sans traçabilité</span>
+                        </li>
+                        <li class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Suivi garanti pour chaque réclamation</span>
+                        </li>
+                        <li class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Respect strict des données personnelles</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class="fas fa-bubble"></i><div class="footer-logo-text">Réclamations Internes</div>
+                </div>
+                <p class="footer-about">
+                    Portail réservé aux employés de l'entreprise pour le dépôt et le suivi des réclamations et signalements.
+                </p>
+            </div>
+            
+            <div class="footer-col">
+                <h4 class="footer-title">Accès rapide</h4>
+                <ul class="footer-links">
+                    <li class="footer-link"><a href="#home"><i class="fas fa-home"></i> Accueil</a></li>
+                    <li class="footer-link"><a href="#about"><i class="fas fa-info-circle"></i> À propos</a></li>
+                    <li class="footer-link"><a href="#home"><i class="fas fa-chart-bar"></i> Statistiques</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4 class="footer-title">Contact</h4>
+                <ul class="footer-links">
+                    <li class="footer-link"> <a href="https://mail.google.com/mail/?view=cm&to=hello@kiwisoftwares.net" target="_blank"><i class="fas fa-envelope"></i> hello@kiwisoftwares.net</a></li>                    
+                    <li class="footer-link"><a href="#"><i class="fas fa-phone"></i> (+216) 23 966 380</a></li>
+                    <li class="footer-link"><a href="#"><i class="fas fa-map-marker-alt"></i> Rue Bilel Ibn Rabeh La Medina 8050 Hammamet Tunisie</a></li>
+                </ul>
+            </div>
+        </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2025 Portail de Réclamation Interne. Usage réservé aux employés | kiwi Softwares
+        </div>
+    </footer>
+</body>
+</html>
